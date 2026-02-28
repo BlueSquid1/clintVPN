@@ -1,0 +1,12 @@
+set -e
+
+SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
+
+docker run \
+        --env-file .env \
+        --tty \
+        --rm \
+        --name autotune-deployment \
+        --volume "${SCRIPTPATH}:${SCRIPTPATH}" \
+        --workdir "${SCRIPTPATH}" \
+        autotune-deployer:latest $@
